@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart":        [{ "command": "./hooks/herdr-app-status.sh idle" }],
+    "beforeSubmitPrompt":  [{ "command": "./hooks/herdr-app-status.sh working" }],
+    "postToolUse":         [{ "command": "./hooks/herdr-app-status.sh working" }],
+    "afterShellExecution": [{ "command": "./hooks/herdr-app-status.sh working" }],
+    "afterMCPExecution":   [{ "command": "./hooks/herdr-app-status.sh working" }],
+    "stop":                [{ "command": "./hooks/herdr-app-status.sh idle" }],
+    "sessionEnd":          [{ "command": "./hooks/herdr-app-status.sh idle" }]
+  }
+}

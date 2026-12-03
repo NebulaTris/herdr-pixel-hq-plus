@@ -1,0 +1,29 @@
+# Add one `- command:` line per event under eventHooks.events in ~/.rovo/config.yml (Rovo CLI, `rovo`)
+# or ~/.rovodev/config.yml (Rovo Dev, `acli rovodev`; use "rovodev" as the last word there).
+# Replace HOME with your home folder: Rovo does not expand ~.
+eventHooks:
+  events:
+  - name: on_session_start
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh idle rovo
+  - name: on_user_prompt
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh working rovo
+  - name: on_tool_start
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh working rovo
+  - name: on_tool_end
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh working rovo
+  - name: on_tool_permission
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh blocked rovo
+  - name: on_complete
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh idle rovo
+  - name: on_error
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh error rovo
+  - name: on_session_end
+    commands:
+    - command: HOME/.cursor/hooks/herdr-app-status.sh idle rovo

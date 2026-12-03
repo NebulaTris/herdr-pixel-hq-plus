@@ -1,0 +1,7 @@
+.DS_Store
+*.tmp
+jsconfig.json
+gpui-kit.d.ts
+.claude/
+.code-review-graph/
+__pycache__/

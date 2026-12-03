@@ -1,0 +1,147 @@
+{
+  "programs": {
+    "rovodev": {
+      "name": "Rovo Dev",
+      "tile": "#1868db",
+      "color": "#ffffff",
+      "run": [
+        "acli",
+        "rovodev",
+        "run"
+      ]
+    },
+    "cursor": {
+      "match": [
+        "cursor-agent"
+      ]
+    },
+    "rovo": {
+      "name": "Rovo",
+      "tile": "#1868db",
+      "color": "#ffffff",
+      "run": [
+        "rovo"
+      ]
+    },
+    "qwen": {
+      "name": "Qwen Code",
+      "icon": "mods/harness-hub/logos/qwen.svg",
+      "tint": true,
+      "tile": "#615CED",
+      "color": "#ffffff",
+      "run": [
+        "qwen"
+      ],
+      "match": [
+        "qwen-code"
+      ]
+    },
+    "cline": {
+      "name": "Cline",
+      "icon": "mods/harness-hub/logos/cline.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#ffffff",
+      "run": [
+        "cline"
+      ]
+    },
+    "kilocode": {
+      "name": "Kilo Code",
+      "icon": "mods/harness-hub/logos/kilocode.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#F8F675",
+      "run": [
+        "kilocode"
+      ],
+      "match": [
+        "kilo"
+      ]
+    },
+    "junie": {
+      "name": "Junie",
+      "icon": "mods/harness-hub/logos/junie.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#47E54A",
+      "run": [
+        "junie"
+      ]
+    },
+    "openhands": {
+      "name": "OpenHands",
+      "icon": "mods/harness-hub/logos/openhands.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#FFE165",
+      "run": [
+        "openhands"
+      ]
+    },
+    "codebuddy": {
+      "name": "CodeBuddy",
+      "icon": "mods/harness-hub/logos/codebuddy.svg",
+      "tint": true,
+      "tile": "#6C5CE7",
+      "color": "#ffffff",
+      "run": [
+        "codebuddy"
+      ]
+    },
+    "trae": {
+      "name": "Trae",
+      "icon": "mods/harness-hub/logos/trae.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#32F08C",
+      "run": [
+        "trae-cli"
+      ],
+      "match": [
+        "trae-agent"
+      ]
+    },
+    "aider": {
+      "name": "Aider",
+      "icon": "mods/harness-hub/logos/aider.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#14B014",
+      "run": [
+        "aider"
+      ]
+    },
+    "droid": {
+      "name": "Droid",
+      "icon": "mods/harness-hub/logos/droid.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#EF6F2E",
+      "run": [
+        "droid"
+      ],
+      "match": [
+        "factory-droid"
+      ]
+    },
+    "cerebras": {
+      "name": "Cerebras",
+      "icon": "mods/harness-hub/logos/cerebras.svg",
+      "tint": true,
+      "tile": "#1c1d21",
+      "color": "#F15A22"
+    },
+    "terminal-browser": {
+      "name": "Browser",
+      "icon": "mods/pixel-browser/globe.svg",
+      "tint": true,
+      "tile": "#1e66f5",
+      "color": "#ffffff",
+      "match": [
+        "terminal-browser",
+        "terminal-browser-app"
+      ]
+    }
+  }
+}

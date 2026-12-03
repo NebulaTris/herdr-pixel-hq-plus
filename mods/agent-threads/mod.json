@@ -1,0 +1,21 @@
+{
+  "place": "none",
+  "title": "Agent Threads",
+  "overlay": {
+    "kind": "dialog",
+    "frame": "none",
+    "width": 1120,
+    "height": 0.74
+  },
+  "palette": [
+    {
+      "title": "Agent Threads: search past conversations\u2026",
+      "command": "mod.open",
+      "group": "Agent Threads",
+      "words": "search history sessions resume claude codex antigravity kiro cursor hermes opencode pi gemini copilot ollama",
+      "args": {
+        "name": "agent-threads"
+      }
+    }
+  ]
+}

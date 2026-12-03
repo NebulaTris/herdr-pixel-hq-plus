@@ -1,0 +1,21 @@
+{
+  "place": "none",
+  "title": "Harness HQ",
+  "overlay": {
+    "kind": "dialog",
+    "frame": "none",
+    "width": 1072,
+    "height": 720
+  },
+  "palette": [
+    {
+      "title": "Harness HQ\u2026",
+      "group": "Harness HQ",
+      "words": "agents harnesses claude codex cursor opencode gemini kiro pi hermes antigravity launch install pets",
+      "command": "mod.open",
+      "args": {
+        "name": "harness-hub"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Dispatch",
+  "palette": [
+    {
+      "title": "Dispatch: show the panel",
+      "group": "Dispatch",
+      "words": "dispatch voice talk task spawn agent stuck blocked stalled sheepdog",
+      "command": "layout.show",
+      "args": { "id": "panel" }
+    }
+  ]
+}

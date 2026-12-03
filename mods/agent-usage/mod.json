@@ -1,0 +1,20 @@
+{
+  "place": "none",
+  "title": "Agent Usage",
+  "overlay": {
+    "kind": "dialog",
+    "width": 1040,
+    "height": 0.82
+  },
+  "palette": [
+    {
+      "title": "Agent Usage",
+      "command": "mod.open",
+      "args": {
+        "name": "agent-usage"
+      },
+      "group": "Usage",
+      "words": "limits tokens cost pace dashboard"
+    }
+  ]
+}

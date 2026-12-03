@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Stay Awake",
+  "palette": [
+    { "title": "Stay Awake…", "command": "keep-awake.open", "group": "Stay Awake", "words": "caffeinate amphetamine sleep lid awake" },
+    { "title": "Stay Awake while agents work", "command": "keep-awake.agents", "group": "Stay Awake", "words": "caffeinate sleep lid" },
+    { "title": "Stay Awake for 1 hour", "command": "keep-awake.h1", "group": "Stay Awake", "words": "caffeinate sleep" },
+    { "title": "Stay Awake for 3 hours", "command": "keep-awake.h3", "group": "Stay Awake", "words": "caffeinate sleep" },
+    { "title": "Stay Awake for 8 hours", "command": "keep-awake.h8", "group": "Stay Awake", "words": "caffeinate sleep overnight" },
+    { "title": "Stay Awake until I stop it", "command": "keep-awake.forever", "group": "Stay Awake", "words": "caffeinate sleep" },
+    { "title": "Stay Awake: stop", "command": "keep-awake.off", "group": "Stay Awake", "words": "caffeinate sleep" }
+  ]
+}

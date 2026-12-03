@@ -1,0 +1,5 @@
+Agent Threads was written for Pixel HQ Plus. Its design follows vaibhav0806/herdr-codex-search
+(a Codex-only thread search for Herdr): an FTS5 index built by a stdlib Python helper, a results list
+beside a preview, and Resume in a new tab. The Kiro readers follow the storage notes of
+mxmehl/kiro-cli-history (MIT); the Cursor store.db reader follows xurl-core's notes on that format.
+The harness icons are Herdr's own (~/.config/herdr-app/icons).

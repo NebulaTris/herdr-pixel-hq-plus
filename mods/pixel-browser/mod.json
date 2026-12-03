@@ -1,0 +1,10 @@
+{
+  "place": "none",
+  "title": "Browser",
+  "link_handlers": [{ "kind": "url", "pattern": "^https?://" }],
+  "palette": [
+    { "title": "Browser: open beside this pane", "command": "pixel-browser.open", "group": "Browser", "words": "web terminal-browser internet open url" },
+    { "title": "Browser: point at something and send it to the agent", "command": "pixel-browser.point", "group": "Browser", "words": "select element context send agent ctrl+g react-grab" },
+    { "title": "Browser: record the page for the agent (start/stop)", "command": "pixel-browser.record", "group": "Browser", "words": "record video recording review" }
+  ]
+}

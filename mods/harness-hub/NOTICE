@@ -1,0 +1,5 @@
+Harness HQ shows each coding-agent harness by its own mark, only to label it.
+logos/{qwen,cline,kilocode,junie,openhands,codebuddy,trae,roocode,windsurf,cerebras}.svg come from
+LobeHub Icons (https://github.com/lobehub/lobe-icons), MIT License. The marks themselves belong to
+their companies. logos/aider.svg and logos/droid.svg are drawn for Pixel HQ Plus.
+The other harnesses' icons are Herdr's own (~/.config/herdr-app/icons, see LICENSES.md there).
