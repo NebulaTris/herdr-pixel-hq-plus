@@ -271,7 +271,7 @@ agent: it's waiting for a person, not broken.
   cheering sparks 420 ms.
 - **Entrances** (dialogs, toasts) are quick (≈150–200 ms) with no bounce.
 - **Video and promos:** crisp cuts, slides and card motion. No slow Ken Burns zooms over screenshots,
-  and never upscale a screenshot beyond its native pixels (see `docs/video-kit/BRIEF.md`).
+  and never upscale a screenshot beyond its native pixels.
 
 ## 11. Icons and program logos
 
@@ -296,15 +296,13 @@ it in its own look:
    `docs/MODS.md`), so it can be reapplied after the mod updates.
 
 Done so far: Agent Usage (palette, mono), Spotify Mini (player palette, progress `#89b4fa`), File
-Editor and Git Diff (JetBrains Mono). Automations, Search and Go to File still use their own (neutral
-dark) styling; see `docs/PENDING.md`.
+Editor and Git Diff (JetBrains Mono). Automations, Search and Go to File keep their own neutral dark styling.
 
 ## 13. Screenshots and video
 
 - Capture **only the Herdr window** (`screencapture -x -o -l <window id>`), from **demo spaces only**.
   Real space names, session titles and usage tables are private.
 - Crop to the part that tells the story, and keep 2× (retina) pixels, without upscaling.
-- `docs/video-kit/` has clean crops, pet PNGs and the video brief.
 
 ## 14. Checklist
 

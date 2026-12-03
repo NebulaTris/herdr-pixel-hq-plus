@@ -1,322 +1,355 @@
 <div align="center">
 
-# 🏢 Pixel HQ Plus
+<img src="pets/claude.svg" width="64" alt=""> &nbsp; <img src="pets/codex.svg" width="64" alt=""> &nbsp; <img src="pets/gemini.svg" width="64" alt=""> &nbsp; <img src="pets/opencode.svg" width="64" alt=""> &nbsp; <img src="pets/kiro.svg" width="64" alt="">
 
-**A pixel-art engineering office for your coding agents: every agent a pixel pet, plus an editor, diffs, search, usage, automations, Spotify, Stay Awake, Harness HQ, Agent Threads, a browser, Dispatch and Voice.**
+# Pixel HQ Plus
 
-A layout for [Herdr App](https://herdr.dev) · built on [Pixel HQ](https://github.com/bnhan2710/pixel-hq) · 27 mods, one install
+### A calm, pixel-art headquarters for every coding agent you run in your terminal.
 
-![Pixel HQ Plus](docs/screenshots/overview.png)
+Every agent gets a desk and a pixel pet. Around them: an editor, a diff, search, token usage, automations, Spotify, Stay Awake, Harness HQ, Agent Threads, a real browser, Dispatch and Voice.
+
+**27 features · one install · a layout for [Herdr App](https://herdr.dev)**
+
+[![Herdr layout](https://img.shields.io/badge/herdr-layout-E2B866?style=flat-square&labelColor=101014)](https://herdr.dev/layouts)
+[![27 mods](https://img.shields.io/badge/mods-27-E2B866?style=flat-square&labelColor=101014)](#-the-27-features)
+[![37 pixel pets](https://img.shields.io/badge/pixel%20pets-37-E2B866?style=flat-square&labelColor=101014)](#-the-team)
+[![macOS](https://img.shields.io/badge/macOS-ready-F1EBDF?style=flat-square&labelColor=101014)](#-install)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F1EBDF?style=flat-square&labelColor=101014)](LICENSE)
+
+[**Install**](#-install) · [**The 27 features**](#-the-27-features) · [**Tour**](#-a-short-tour) · [**Shortcuts**](#%EF%B8%8F-shortcuts) · [**Privacy**](#-what-reaches-outside-herdr)
+
+<br>
+
+<img src="docs/screenshots/overview.png" alt="Pixel HQ Plus, with all 27 features numbered" width="100%">
+
+<sub>Every number on the picture matches a row in <a href="#-the-27-features">the table below</a>.</sub>
 
 </div>
 
----
-
-## ✨ What's inside
-
-| | |
-|---|---|
-| 📊 **Usage at a glance** | Today's Claude and Codex tokens and cost in the sidebar, refreshed every 5 minutes |
-| 🚉 **Spaces as a metro line** | Every space is a station; every agent is listed under it with its logo, name and a live status light |
-| 🏢 **The office** | Each agent at a desk as a pixel pet — Claude, Codex, Cursor, Rovo, OpenCode, Hermes and Cerebras each have their own |
-| 📝 **Editor + diff** | Open a file from the Files panel, edit and save it; view any change side by side |
-| 🔎 **Find anything** | Browse beyond the project folder (↑ parent, double-click to go in, ⌂ back), search every file (`cmd-shift-f`), jump to a file by name (`cmd-o`) |
-| 🌐 **Browser Pane** *(optional)* | Cmd-click a web link and it opens in [terminal-browser](https://terminal-browser.com), in a pane beside you |
-| ⚡ **Automations** | Run an agent on a schedule, when another agent finishes, or when files change |
-| 🎵 **MusicBox + Spotify** | Lo-fi streams, YouTube and SoundCloud, plus Spotify controls in the same box |
-| ☕ **Stay Awake** | Tell an agent "keep going, I'm off" and close the lid: the Mac keeps running (on power) until your agents finish, a time runs out, or you stop it |
-| ↩️ **Back and forward** | Jump back to the tab and pane you were just in |
-| 🧑‍💼 **Harness HQ** | Every coding-agent harness Herdr knows (37) as a pixel pet: installed or not, who is on the floor, start one in a tab or split, jump to it, copy its install command (`cmd-shift-h`) |
+<br>
 
 ## 🚀 Install
 
-You need **Herdr App** (start it once), **`jq`**, **Node 18+** (for the usage section) and **ripgrep** (for search).
-
-Starting Herdr once matters: it writes its built-in mods then, and Pixel HQ Plus uses two of them (the Changes panel and the spinner). They aren't in this repo because Herdr keeps them up to date itself. See [`docs/MODS.md`](docs/MODS.md).
+You need **Herdr App** (open it once), **`jq`**, **Node 18+** for the usage meter and **ripgrep** for search.
 
 ```sh
 git clone https://github.com/NebulaTris/herdr-pixel-hq-plus pixel-hq-plus
 cd pixel-hq-plus
-./install.sh --dry-run   # see what it will do
-./install.sh             # install and switch to Pixel HQ Plus
+./install.sh --dry-run   # see exactly what it will do
+./install.sh             # install, and switch to Pixel HQ Plus
 ```
 
-**Or ask your agent.** Inside Herdr App, tell Claude Code, Codex or Cursor:
+> [!TIP]
+> **Or let your agent do it.** Inside Herdr, tell Claude Code, Codex or Cursor:
+> *"Read ~/.config/herdr-app/AGENTS.md, then add this layout: https://github.com/NebulaTris/herdr-pixel-hq-plus"*
+> The repo's [`AGENTS.md`](AGENTS.md) points it at the installer.
 
-> Read ~/.config/herdr-app/AGENTS.md, then add this layout: https://github.com/NebulaTris/herdr-pixel-hq-plus
+<details>
+<summary><b>What the installer does</b></summary>
+<br>
 
-The repository has an [`AGENTS.md`](AGENTS.md) that tells the agent to use the installer.
-
-**What the installer does**
-
-- Moves anything it would replace into `~/.config/herdr-app/backup-pixel-hq-<time>/` first.
+- Backs up anything it would replace into `~/.config/herdr-app/backup-pixel-hq-<time>/`.
 - Adds the layout and its theme before the mods, so Herdr doesn't dock stray copies.
 - Merges `keys.json` and `programs.json`. A shortcut you already use stays yours, and the installer lists it.
 - Runs `herdr-app check` on every mod, then switches to **Pixel HQ Plus**.
 
+Opening Herdr once first matters: it writes its built-in mods then, and Pixel HQ Plus uses two of them (the Changes panel and the spinner).
+
 `ctrl-shift-l` switches layouts any time. `ctrl-alt-shift-escape` always takes you back to Herdr's default.
 
-### Optional: agents in their own panes
+</details>
+
+<details>
+<summary><b>Optional extras</b>: agents in their own panes · a browser pane</summary>
+<br>
 
 ```sh
-./install.sh --with-agents
+./install.sh --with-agents         # sub-agents open in visible panes; status for Cursor and Rovo
+./install.sh --with-browser-pane   # cmd-click a web link → terminal-browser beside you
 ```
 
-- Adds the **herdr-core** skill. When you ask Claude, Codex or Cursor for sub-agents, each one opens in its own visible pane. The first opens beside you and later ones stack below; `--worktree` gives each its own git worktree.
-- Adds a status script so **Cursor** and **Rovo** show working, needs-you and done the way Claude and Codex do. The installer doesn't edit their settings. Copy the lines from [`extras/agent-status/`](extras/agent-status) into `~/.cursor/hooks.json` and `~/.rovo/config.yml`.
+- **`--with-agents`** adds the **herdr-core** skill: when you ask Claude, Codex or Cursor for sub-agents, each opens in its own pane (`--worktree` gives each its own git worktree). It also adds a status script so **Cursor** and **Rovo** show working, needs-you and done like Claude and Codex do. Copy the lines from [`extras/agent-status/`](extras/agent-status) into `~/.cursor/hooks.json` and `~/.rovo/config.yml`.
+- **`--with-browser-pane`** is off by default, because some company devices block terminal-browser.
 
----
+</details>
 
-## 🖼️ Tour
+<br>
 
-### The sidebar
+## ✨ The 27 features
 
-<img src="docs/screenshots/sidebar.png" width="260" align="right" alt="Sidebar">
+<table>
+<tr><th colspan="3" align="left">On the screen</th></tr>
+<tr><td align="center"><b>1</b></td><td><b>Usage, today</b></td><td>Claude and Codex tokens and cost in the sidebar, refreshed every 5 minutes</td></tr>
+<tr><td align="center"><b>2</b></td><td><b>Spaces as a metro line</b></td><td>Every space is a station; every agent sits under it with a live status light</td></tr>
+<tr><td align="center"><b>3</b></td><td><b>The office</b></td><td>Each agent at a desk as its pixel pet; sub-agents sit in front as interns</td></tr>
+<tr><td align="center"><b>4</b></td><td><b>Every pane has a pet</b></td><td>The pane header shows its agent's pet, role and status</td></tr>
+<tr><td align="center"><b>5</b></td><td><b>Tabs that tell you</b></td><td>A pet and a mark on any tab whose agent needs you</td></tr>
+<tr><td align="center"><b>6</b></td><td><b>Your terminal</b></td><td>Claude Code, Codex, Kiro or a shell, exactly as they are</td></tr>
+<tr><td align="center"><b>7</b></td><td><b>Pixel Browser</b></td><td>A real browser drawn inside a pane, beside your agent</td></tr>
+<tr><td align="center"><b>8</b></td><td><b>Point and record</b></td><td>Click an element or record a flow and send it to your agent</td></tr>
+<tr><td align="center"><b>9</b></td><td><b>Files</b></td><td>Browse, open, move and leave the project folder when you need to</td></tr>
+<tr><td align="center"><b>10</b></td><td><b>Changes</b></td><td>Every edit the agents made, ready to review</td></tr>
+<tr><td align="center"><b>11</b></td><td><b>Dispatch</b></td><td>Who is stuck and why, plus new tasks by text or voice</td></tr>
+<tr><td align="center"><b>12</b></td><td><b>One-click answers</b></td><td>A stuck agent's choices as buttons: yes, always, no</td></tr>
+<tr><td align="center"><b>13</b></td><td><b>Voice</b></td><td>Talk to any CLI agent with local Whisper (<code>cmd-shift-j</code>)</td></tr>
+<tr><td align="center"><b>14</b></td><td><b>Status bar</b></td><td>The team, who needs you, who is on a break</td></tr>
+<tr><td align="center"><b>15</b></td><td><b>MusicBox + Spotify</b></td><td>Lo-fi streams, YouTube, SoundCloud and Spotify controls</td></tr>
+<tr><td align="center"><b>16</b></td><td><b>Floor switcher</b></td><td>Whole workspaces a keystroke apart: hold ctrl, tap P</td></tr>
+<tr><td align="center"><b>17</b></td><td><b>Hotkeys</b></td><td>Every shortcut on one read-only sheet</td></tr>
+<tr><th colspan="3" align="left">One click away</th></tr>
+<tr><td align="center"><b>18</b></td><td><b>File editor</b></td><td>Edit, save, find and preview Markdown</td></tr>
+<tr><td align="center"><b>19</b></td><td><b>Git diff</b></td><td>Split or unified, changed words highlighted, stage a single hunk</td></tr>
+<tr><td align="center"><b>20</b></td><td><b>Go to file</b></td><td><code>cmd-o</code>, a few letters, Enter; <code>name:12</code> lands on line 12</td></tr>
+<tr><td align="center"><b>21</b></td><td><b>Search</b></td><td>Every file in the project: regex, whole word, match case, replace</td></tr>
+<tr><td align="center"><b>22</b></td><td><b>Automations</b></td><td>Run an agent on a schedule, when another finishes, or when files change</td></tr>
+<tr><td align="center"><b>23</b></td><td><b>Stay Awake</b></td><td>Close the lid; on power, the Mac keeps going until your agents finish</td></tr>
+<tr><td align="center"><b>24</b></td><td><b>Agent Usage</b></td><td>Tokens per day and per model, with what it would cost</td></tr>
+<tr><td align="center"><b>25</b></td><td><b>Agent Threads</b></td><td>Search every agent's conversations and resume any of them</td></tr>
+<tr><td align="center"><b>26</b></td><td><b>Harness HQ</b></td><td>Every agent CLI: installed or not, running, start it or install it</td></tr>
+<tr><td align="center"><b>27</b></td><td><b>37 pixel pets</b></td><td>One for every agent, each drawn from its own logo</td></tr>
+</table>
 
-**Usage · today.** One row each for Claude and Codex:
+<br>
 
-- the program's logo
-- a pixel bar: today against your busiest day this week
-- today's tokens and cost
+## 🖼️ A short tour
 
-Hover a row for the last 7 days and the last hour. Click to open the full **Agent Usage** dialog (`cmd-shift-u`).
+### 🏢 The sidebar: usage, spaces and the office
 
-**This computer line.** Your Mac is a metro line and each space is a station:
+<img src="docs/screenshots/sidebar.png" width="250" align="right" alt="The sidebar">
 
-- the station card shows the repo, the branch, who's aboard, and chips for *typing*, *needs you*, *shipped* and *break*
-- under each station, one row per agent with its logo and name
-  - 🔵 spinner — working
-  - 🔴 pulsing — needs you
-  - 🟢 — done
-  - ⚪ — idle
-- click a row to jump to that agent
-- the arrow on a station folds its agents away
+**Usage · today.** One row each for Claude and Codex: the program's logo, a pixel bar comparing today with your busiest day this week, and today's tokens and cost. Hover for the last 7 days; click to open **Agent Usage** (`cmd-shift-u`).
 
-**The office.** Every agent works at a desk:
+**The metro line.** Your Mac is a line and each space is a station. A station card shows the repo, the branch, who is aboard, and chips for *typing*, *needs you*, *shipped* and *break*. Under it, one row per agent:
 
-- Sub-agents sit in front of the desk as interns.
-- If two worktrees of one repo change the same file, a clash warning appears.
+| | |
+|---|---|
+| 🔵 spinner | working |
+| 🔴 pulsing | needs you |
+| 🟢 | done |
+| ⚪ | idle |
+
+Click a row to jump to that agent; the arrow on a station folds its agents away.
+
+**The office.** Every agent works at a desk as its pet. Sub-agents sit in front of the desk as interns, and if two worktrees of one repo touch the same file, a clash warning appears.
 
 <br clear="right">
 
-### The team
+### 🐾 The team
 
-One pixel pet per agent program, at its own desk in the office. Cursor, Rovo and Cerebras are new in Pixel HQ Plus, and so is everyone below the table.
+One pixel pet per agent program, each at its own desk.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="pets/claude.svg" width="110" alt="orange crab"><br><b>Claude Code</b><br><sub>Staff Engineer</sub></td>
-    <td align="center"><img src="pets/codex.svg" width="110" alt="blue terminal robot"><br><b>Codex</b><br><sub>Code Reviewer</sub></td>
-    <td align="center"><img src="pets/cursor.svg" width="110" alt="graphite cube"><br><b>Cursor</b> ✨<br><sub>Frontend Engineer</sub></td>
+    <td align="center"><img src="pets/claude.svg" width="96" alt="orange crab"><br><b>Claude Code</b><br><sub>Staff Engineer</sub></td>
+    <td align="center"><img src="pets/codex.svg" width="96" alt="blue terminal robot"><br><b>Codex</b><br><sub>Code Reviewer</sub></td>
+    <td align="center"><img src="pets/cursor.svg" width="96" alt="graphite cube"><br><b>Cursor</b><br><sub>Frontend Engineer</sub></td>
+    <td align="center"><img src="pets/rovo.svg" width="96" alt="four-colour panels"><br><b>Rovo</b><br><sub>Teamwork Lead</sub></td>
+    <td align="center"><img src="pets/opencode.svg" width="96" alt="penguin"><br><b>OpenCode</b><br><sub>Platform Engineer</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="pets/rovo.svg" width="110" alt="four-colour panels"><br><b>Rovo</b> ✨<br><sub>Teamwork Lead</sub></td>
-    <td align="center"><img src="pets/opencode.svg" width="110" alt="penguin"><br><b>OpenCode</b><br><sub>Platform Engineer</sub></td>
-    <td align="center"><img src="pets/antigravity.svg" width="110" alt="gradient cube astronaut"><br><b>Antigravity</b><br><sub>Systems Architect</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="pets/hermes.svg" width="110" alt="herald in a gold winged helmet"><br><b>Hermes Agent</b><br><sub>Chief of Staff</sub></td>
-    <td align="center"><img src="pets/cerebras.svg" width="110" alt="orange wafer chip"><br><b>Cerebras</b> ✨<br><sub>Inference Engineer</sub></td>
-    <td align="center"><img src="pets/other.svg" width="110" alt="sheep"><br><b>anything else</b><br><sub>the program's name</sub></td>
+    <td align="center"><img src="pets/antigravity.svg" width="96" alt="gradient cube astronaut"><br><b>Antigravity</b><br><sub>Systems Architect</sub></td>
+    <td align="center"><img src="pets/hermes.svg" width="96" alt="herald in a gold winged helmet"><br><b>Hermes Agent</b><br><sub>Chief of Staff</sub></td>
+    <td align="center"><img src="pets/cerebras.svg" width="96" alt="orange wafer chip"><br><b>Cerebras</b><br><sub>Inference Engineer</sub></td>
+    <td align="center"><img src="pets/gemini.svg" width="96" alt="blue gem"><br><b>Gemini</b><br><sub>Gemini CLI</sub></td>
+    <td align="center"><img src="pets/other.svg" width="96" alt="sheep"><br><b>anything else</b><br><sub>its own name</sub></td>
   </tr>
 </table>
 
-**And the rest of the staff** ✨: a pet for every other harness in Herdr's agent table, plus a few more: Pi, PiG, Copilot, Amp, Grok, DeepSeek Harness, goose, Kimi, Kiro, Mastra Code, Qoder, Muse, Crush, Command Code, Prime, Gemini, Ollama, oh-my-pi, Qwen Code, Cline, Kilo Code, Junie, OpenHands, CodeBuddy, Trae, Aider, Droid, Roo Code and Windsurf. Each is drawn from its own logo: its brand colours, a signature shape (Kiro's ghost, Crush's heart, Ollama's llama ears, DeepSeek's whale tail, Copilot's goggles…), the logo in pixels on its chest, and the logo on its laptop lid while it types.
+**And the rest of the staff:** Pi, PiG, Copilot, Amp, Grok, DeepSeek, goose, Kimi, Kiro, Mastra Code, Qoder, Muse, Crush, Command Code, Prime, Ollama, oh-my-pi, Qwen Code, Cline, Kilo Code, Junie, OpenHands, CodeBuddy, Trae, Aider, Droid, Roo Code and Windsurf. Each is drawn from its own logo: its brand colours, a signature shape (Kiro's ghost, Crush's heart, Ollama's llama ears, DeepSeek's whale tail, Copilot's goggles), the logo in pixels on its chest, and on its laptop lid while it types.
 
-![The whole staff, celebrating](docs/design/team-plus.png)
+<p align="center"><img src="docs/design/team-plus.png" alt="All 37 pets" width="88%"></p>
 
-The pictures are drawn from the same rectangles the office uses (`mods/company-agents/duck.js`, `species-plus.js`), by `docs/tools/render-pets.mjs`. `docs/tools/gen-species.py` builds `species-plus.js` from the logos.
+### 🐕 Dispatch: who is stuck, and why
 
-### Harness HQ
+<img src="docs/screenshots/dispatch.png" width="420" align="right" alt="Dispatch">
 
-`cmd-shift-h`, the palette (**Harness HQ…**), or the **HQ** pill in the status bar (`on the floor / installed`). One card per harness: its pet (alive when it runs, typing, waving or on break), its maker and role, `READY` / `NOT INSTALLED` (asked of the shell agents start in, on the focused space's machine), and how many are on the floor now.
+The lower half of the right panel. Inspired by [herdr-sheepdog](https://github.com/kccarlos/herdr-sheepdog), but local and quiet: nothing moves unless something changed.
 
-- **JUMP** goes to the most urgent one running; **NEW TAB** and **SPLIT** start it with Herdr's own launcher.
-- **COPY INSTALL** copies a one-line install command (nothing runs from here); **DOCS** opens its page.
+- **STUCK** lists every agent that needs you, with the reason read from its screen (*"Wants your OK: Do you want to proceed?"*, *"Hit a limit: 429"*), its choices as buttons, **JUMP**, and **EXPLAIN** (one sentence from Claude Haiku, only when you press it). Agents that haven't changed their screen for 4 minutes show as **STALLED**.
+- **Say or type a task**: *"in a codex session, add tests for the parser"*. It picks the agent, opens a tab in your space and folder, and hands over the task. **SUB-AGENTS** asks it to split the work.
+- **DISPATCHED** shows what you sent and how each one is doing.
+
+<br clear="right">
+
+### 🎙️ Voice: talk to any CLI agent
+
+Press `cmd-shift-j` and speak. It listens until you stop, transcribes on your Mac, and sends the words where they belong. Nothing is written per agent, so it works with Claude Code, Codex, Kiro, Cursor, OpenCode, Gemini or a plain shell.
+
+| You say | What happens |
+|---|---|
+| *"yes"*, *"two"*, *"no, use pnpm instead"* | Answers the stuck agent Dispatch connected you to. Approvals only happen on clear words |
+| *"What's going on?"* | Who needs you and why, who is working, who finished |
+| *"Tell me when the auth fix is done"* | A reminder when it finishes |
+| *"In a codex session, …"* | A new task in Dispatch, after a 4-second countdown you can cancel |
+| anything else | Typed into the focused terminal; end with *"send it"* to press Enter |
+
+The engine is [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with [OpenSuperWhisper](https://github.com/Starmel/OpenSuperWhisper)'s model and language. While voice is on, `whisper-server` keeps the model loaded on 127.0.0.1, so each phrase comes back in about a second. Without whisper.cpp it falls back to Apple's on-device speech; **GET WHISPER** in Dispatch installs it when you click it. Switches: **ON/OFF**, **ANSWER STUCK**, **SPEAK BACK** and **AUTO-SEND**.
+
+### 🔎 Agent Threads: every conversation, findable
+
+<p align="center"><img src="docs/screenshots/threads.png" alt="Agent Threads" width="88%"></p>
+
+`cmd-shift-k`. Spotlight for every coding agent's conversations on this Mac: **Claude Code, Codex, Antigravity, Kiro, Cursor, Hermes, OpenCode, Pi, Gemini CLI, Copilot CLI** and **Ollama**.
+
+- Type a few words: titles, folders and what you or the agent said all match. Chips filter by agent, this project or the past two weeks.
+- **Enter** resumes the thread in a new tab, in its own folder, with the agent's own command (`claude --resume`, `codex resume`, `opencode --session`…), or focuses it if it is already running.
+- Everything is indexed locally, in a private SQLite FTS5 index. No network.
+
+### 🧑‍💼 Harness HQ: every agent CLI, one roster
+
+<p align="center"><img src="docs/screenshots/harness.png" alt="Harness HQ" width="88%"></p>
+
+`cmd-shift-h`, or the **HQ** pill in the status bar. One card per agent CLI Herdr knows: its pet (alive when it runs), its maker and role, `READY` or `NOT INSTALLED`, and how many are on the floor right now.
+
+- **JUMP** goes to the most urgent one running. **NEW TAB** and **SPLIT** start one with Herdr's own launcher.
+- **COPY INSTALL** copies a one-line install command (nothing runs from here). **DOCS** opens its page.
 - Filter by **ALL / INSTALLED / ON THE FLOOR**, or type a name, maker or role.
-- **MORE**: past sessions, Codex threads, usage and automations, one click away.
 
-### Agent Threads
+### 🌐 Pixel Browser
 
-`cmd-shift-k`, the palette (**Agent Threads**), or **AGENT THREADS** in Harness HQ. Spotlight-style search over every coding agent's conversations on this Mac: **Claude Code, Codex, Antigravity, Kiro** (CLI 3.0, 2.x and 1.x), **Cursor** (CLI chats and IDE transcripts), **Hermes, OpenCode, Pi / oh-my-pi / omo, Gemini CLI, Copilot CLI** and **Ollama** (the prompts `ollama run` remembers; Ollama keeps no replies).
+<p align="center"><img src="docs/screenshots/browser.png" alt="Pixel Browser" width="88%"></p>
 
-- Type a few words: titles, folders and what you or the agent said all match. Chips filter by harness, this project or the past two weeks.
-- The preview shows the matching messages, rendered. **Enter** resumes the thread in a new tab in its own folder with the harness's own command (`claude --resume`, `codex resume`, `kiro-cli chat --resume-id`, `agent --resume`, `hermes --resume`, `opencode --session`, `pi --session`…), or focuses it if it's already running. Antigravity and Cursor IDE threads open their project in the app (neither can resume a thread from a terminal).
-- `mods/agent-threads/search.py` (stdlib Python) reads every source read-only and keeps a private FTS5 index in `data/agent-threads/` (owner-only; it holds conversation text). No network. Tests: `python3 -m unittest discover -s mods/agent-threads -p 'test_*.py'`.
+Cmd-click a link an agent printed, a dev server, a PR or a preview deploy, and it opens in [terminal-browser](https://terminal-browser.com), a real browser drawn in a pane beside you. The Pixel HQ toolbar adds ◀ ▶ ⟳, the address, **POINT** (click an element and its context goes to your agent), **REC** and ↗. Video plays in it too. The **WEB** pill opens one.
 
-### Dispatch: who's stuck, and why
+### 📝 Files, editor and diff
 
-The lower half of the right panel (under Files / Changes / Search). Inspired by [herdr-sheepdog](https://github.com/kccarlos/herdr-sheepdog), but local and quiet: no toasts, nothing moves unless something changed.
+<p align="center"><img src="docs/screenshots/editor-diff.png" alt="Terminal, git diff, file editor and files" width="100%"></p>
 
-- **STUCK**: every agent that needs you, with the reason read from its screen ("Wants your OK: Do you want to proceed? (touch …)", "Hit a limit: 429…", "Asked you: …"), its choices as buttons (numbered prompts, arrow menus, `[Y/n]`), **JUMP**, and **EXPLAIN** (one sentence from Claude Haiku, only when you press it). Agents that say they're working but haven't changed their screen for 4 minutes show as **STALLED**; tasks sent from here that never became an agent (a shell prompt in the way) show as **NOT STARTED**.
-- **Say or type a task**: "in a codex session, add tests for the parser", "could you do the following task in a Claude session? …". It works out the harness (default: the last one you used), opens a tab in the space you're in, in the folder you were in, starts it with Herdr's launcher and gives it the task. **SUB-AGENTS** (or saying "with sub-agents" / "3 agents in parallel") asks it to split the work with `hc run`.
-- **DISPATCHED**: what you sent, with its pet and how it's doing (typing, needs you, shipped, closed).
+- **Open a file** from **FILES**, or cmd-click a path an agent printed. It opens in the **File Editor**: save (`cmd-s`), find (`cmd-f`), Markdown preview (`cmd-shift-v`).
+- **Review a change** with **Open Diff**: split or unified, changed words highlighted. `J` / `K` move between files, `V` marks one viewed, `S` switches the view, and you can stage a single hunk.
+- **Leave the project folder.** **↑** goes up a folder, double-click goes in, **⌂** comes back.
+- **Search** every file (`cmd-shift-f`) with regex, whole word, match case and replace. **Go to File** (`cmd-o`): `name:12` lands on line 12.
 
-### Voice: talk to any CLI agent
+<p align="center"><img src="docs/screenshots/gotofile.png" alt="Go to File" width="62%"></p>
 
-`cmd-shift-j`, or click **VOICE** in the status bar. It listens until you stop talking, transcribes on this Mac, and sends it where it belongs. Nothing is written per agent: it works with Claude Code, Codex, Kiro, Cursor, OpenCode, Gemini, a plain shell…
+### ☕ Stay Awake
 
-1. **An agent is stuck**: Dispatch connects your voice to it (**VOICE ANSWERS THIS** on its card; **CONNECT** another, or **DISCONNECT**). Say "yes", "two", "no", "always allow", or "no, use pnpm instead". Approvals only happen on clear words: anything else presses nothing and tells you so.
-2. **"What's going on?"**: who needs you and why, who's working, who finished. **"Tell me when the auth fix is done"**: a reminder when it finishes.
-3. **"In a codex session, …"**, "dispatch …", or nothing focused: a new task in Dispatch (sent after a 4-second countdown you can cancel).
-4. Anything else is **typed into the focused terminal**. End with "send it" to press Enter, or turn on **AUTO-SEND**.
+<img src="docs/screenshots/awake.png" width="340" align="right" alt="Stay Awake">
 
-The engine is [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with [OpenSuperWhisper](https://github.com/Starmel/OpenSuperWhisper)'s model and language (read from its settings, so whatever you picked there is used here). While voice is on, `whisper-server` keeps the model loaded on 127.0.0.1, so each phrase comes back in about a second. Without whisper.cpp it uses Apple's on-device speech recognition; **GET WHISPER** in Dispatch runs `brew install whisper-cpp` when you click it. Voice's switches live in Dispatch: **ON/OFF** (off stops the mic and unloads the model), **ANSWER STUCK**, **SPEAK BACK** (macOS `say`) and **AUTO-SEND**.
+Tell an agent *"keep going, I'm off"* and close the lid. The ☕ **AWAKE** pill opens it:
 
-### Pixel Browser
+- **How long:** *while agents work* (stops 3 minutes after the last one finishes, 12 hours at most), 1 h, 3 h, 8 h, or until you stop it.
+- **Lid closed:** on power, the Mac keeps running with the lid shut. On battery macOS still sleeps, and the dialog says so.
+- **Battery guard:** stops by itself at 10 %.
 
-Cmd-click a link an agent printed and it opens in [terminal-browser](https://terminal-browser.com) beside the pane (a new tab of the same browser if one's open), with a Pixel HQ toolbar: ◀ ▶ ⟳, the address, **POINT** (click an element on the page and its context goes to your agent), **REC** and ↗. Video plays in it. The **WEB** pill in the status bar opens one. `mods/pixel-browser/bridge.mjs` gives terminal-browser Herdr's panes so its own agent features work here.
-
-### Past sessions and Codex threads (companion mods)
-
-Two community mods sit beside Pixel HQ Plus (installed into Herdr's home from their own repos, not part of this one):
-
-- **Codex Threads** ([vaibhav0806/herdr-codex-search](https://github.com/vaibhav0806/herdr-codex-search)): the Codex-only search that **Agent Threads** (below) grew from. Still installed; open it from the palette.
-- **Agent sessions** ([cunderw/herdr-sessions](https://github.com/cunderw/herdr-sessions)), `cmd-shift-r`: the same for Claude Code, Codex, Pi, oh-my-pi and omo, by title or by what was said, with fork and "send this exchange to my agent".
-
-### Editor and diff
-
-![Editor and diff](docs/screenshots/editor-diff.png)
-
-- **Open a file.** Click a file in **FILES**, or Cmd-click a path an agent printed in a terminal. It opens in **File Editor**: edit, save (`cmd-s`), find (`cmd-f`), Markdown preview (`cmd-shift-v`).
-- **See a change.** On a changed file, choose **Open Diff**. **Git Diff** shows it side by side or unified, with changed words highlighted.
-  - `J` / `K` move between files
-  - `V` marks a file as viewed
-  - `S` switches between split and unified
-  - you can stage a single hunk
-
-### Files, search and Go to File
-
-- **Leave the project folder.** The Files panel follows your terminal's folder. Press **↑** to go up to the parent folder, then **double-click** any folder to go into it. **⌂** brings you back to the terminal's folder. The terminal itself stays where it is.
-- **Search every file**: `cmd-shift-f`, or the lens in the Files header. It searches the project with ripgrep: regex, whole words and match case, then replace in the listed matches. `f4` / `shift-f4` step through the results.
-- **Go to File**: `cmd-o`. Type part of a name and press Enter to open it in the editor; `name:12` goes to line 12.
-
-Both need [ripgrep](https://github.com/BurntSushi/ripgrep) (`brew install ripgrep`).
-
-### Browser Pane (optional)
-
-Not installed by default: it lives in `extras/browser-pane/`. Add it with `./install.sh --with-browser-pane`, which also adds it to the layout's `link_handlers`. Some company devices block terminal-browser; on those, leave it out.
-
-Cmd-click a web link in a terminal — a dev server (`http://localhost:5173`), a PR, a preview deploy — and it opens in [terminal-browser](https://terminal-browser.com), a real browser drawn inside a pane beside the one you clicked. One browser pane per tab: the next link replaces it. Sign-in pages still go to your normal browser, and so does everything if terminal-browser isn't installed or can't start.
+It uses macOS's own `/usr/bin/caffeinate`, with no admin rights and nothing to install. Agents can switch it on too:
 
 ```sh
-curl -fsSL https://terminal-browser.sh/install | bash   # read it first; installs to ~/.local/share/terminal-browser
+~/.config/herdr-app/mods/keep-awake/awake.sh agents   # or 1h, 3h, 8h, forever, off, status
 ```
 
-### Stay Awake (like Amphetamine)
+<br clear="right">
 
-The ☕ **AWAKE** pill in the status bar opens a dialog:
-- **How long:** *while agents work* (stops 3 minutes after the last one finishes, at most 12 h), 1 h, 3 h, 8 h, or until you stop it.
-- **Lid closed** (on by default): the Mac keeps running with the lid shut **while it's on power**. On battery, macOS still sleeps when the lid closes; the dialog says so in red.
-- **Screen on:** optional.
-- It shows what macOS really holds (`no idle sleep`, `no system sleep`), and stops by itself on battery at 10 %.
+### ⚡ Automations
 
-It runs macOS's own `/usr/bin/caffeinate`: no admin rights, nothing to install. Agents can switch it on for you:
+<p align="center"><img src="docs/screenshots/automations.png" alt="Automations" width="72%"></p>
 
-```sh
-~/.config/herdr-app/mods/keep-awake/awake.sh agents     # or 1h, 3h, 8h, forever, off, status
-herdr-app do keep-awake.agents                           # the same, as a Herdr command
-```
+Run an agent with a prompt, in a folder, when something happens: on a schedule, from a button, when another agent finishes or gets stuck, when files change, or on a new commit or branch. Each run can have a check script that skips it, plus scripts before and after.
 
-### MusicBox, with Spotify
+### 📊 Agent Usage
 
-<img src="docs/screenshots/musicbox.png" width="380" alt="MusicBox">
+<p align="center"><img src="docs/screenshots/usage.png" alt="Agent Usage" width="100%"></p>
 
-Press `ctrl-shift-m`:
+`cmd-shift-u`. Tokens per day and per model, with what it would cost, read from Claude Code's and Codex's logs on your Mac.
 
-- Stream SomaFM, or search YouTube and SoundCloud.
-- The **Spotify** strip shows what's playing on your Mac and has previous / play-pause / next buttons.
-- **MORE** opens **Spotify Mini** (`ctrl-cmd-m`) for playlists, likes and volume.
+### 🎵 MusicBox, with Spotify
 
-### Automations
+<img src="docs/screenshots/musicbox.png" width="320" align="right" alt="MusicBox">
 
-<img src="docs/screenshots/automations.png" width="520" alt="Automations">
+`ctrl-shift-m`. Stream SomaFM, or search YouTube and SoundCloud. The **Spotify** strip shows what is playing with previous, play and next. **MORE** opens **Spotify Mini** (`ctrl-cmd-m`) for playlists, likes and volume.
 
-Run an agent with a prompt in a folder when something happens:
+<br clear="right">
 
-- on a schedule
-- from a button
-- when an agent finishes or gets stuck
-- when files change
-- on a new commit or branch
+### 🧭 Floors, hotkeys and the status bar
 
-Each run can have a check script that skips it, plus pre- and post-scripts. Open it from **automations** in the status bar.
-
-### The status bar
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/switcher.png" alt="Floor switcher"></td>
+<td width="50%"><img src="docs/screenshots/hotkeys.png" alt="Hotkeys reference"></td>
+</tr>
+<tr>
+<td><b>Floors.</b> A floor is a whole workspace. Hold ctrl and tap P to cycle; <code>alt-1</code>…<code>alt-9</code> jumps straight to one.</td>
+<td><b>Hotkeys.</b> Every shortcut in one read-only sheet, grouped by floors, panes and mods. Esc closes it.</td>
+</tr>
+</table>
 
 ![Status bar](docs/screenshots/status-bar.png)
 
-The left side shows the team, typing and needs-you counts. On the right are the MusicBox, switcher, hotkeys and commands, then automations and back / forward (`cmd-shift-←` / `cmd-shift-→`). Pixel HQ's update and changelog buttons are gone. Its self-updater is switched off, because an update would undo this package's changes.
+The left of the status bar shows the team, typing and needs-you counts. On the right: MusicBox, the switcher, hotkeys, commands, Voice, the browser, automations, and back / forward (`cmd-shift-←` / `cmd-shift-→`).
 
----
+<br>
 
 ## 🧩 Also as single mods
 
-Five of these mods also live in their own repos, so you can add just one to any Herdr layout:
+Five of these mods also live in their own repos, so you can add just one to any Herdr layout.
 
 | | Mod | What it does |
-|---|---|---|
-| 🔎 | [Agent Threads](https://github.com/NebulaTris/herdr-agent-threads) | Search every coding agent's conversations and resume one (`cmd-shift-k`) |
-| 🏢 | [Harness HQ](https://github.com/NebulaTris/herdr-harness-hq) | Every coding-agent harness as a pixel pet: installed, running, start or install (`cmd-shift-h`) |
-| 🌐 | [Pixel Browser](https://github.com/NebulaTris/herdr-pixel-browser) | Your agents' links in a real browser, inside Herdr |
-| 🐕 | [Dispatch](https://github.com/NebulaTris/herdr-dispatch) | Who's stuck and why, plus tasks by voice or text |
-| 🎙️ | [Voice](https://github.com/NebulaTris/herdr-voice) | Talk to any CLI agent with local Whisper (`cmd-shift-j`) |
-
----
+|:-:|---|---|
+| 🔎 | [**Agent Threads**](https://github.com/NebulaTris/herdr-agent-threads) | Search every coding agent's conversations and resume one (`cmd-shift-k`) |
+| 🧑‍💼 | [**Harness HQ**](https://github.com/NebulaTris/herdr-harness-hq) | Every agent CLI as a pixel pet: installed, running, start or install (`cmd-shift-h`) |
+| 🌐 | [**Pixel Browser**](https://github.com/NebulaTris/herdr-pixel-browser) | Your agents' links in a real browser, inside Herdr |
+| 🐕 | [**Dispatch**](https://github.com/NebulaTris/herdr-dispatch) | Who is stuck and why, plus tasks by voice or text |
+| 🎙️ | [**Voice**](https://github.com/NebulaTris/herdr-voice) | Talk to any CLI agent with local Whisper (`cmd-shift-j`) |
 
 ## ⌨️ Shortcuts
 
-| Key | Does |
-|---|---|
-| `ctrl-shift-m` | MusicBox |
-| `ctrl-cmd-m` | Spotify Mini |
-| `cmd-shift-u` | Agent Usage |
-| `cmd-shift-←` / `cmd-shift-→` | back / forward |
-| `cmd-z` (in Files) | undo a move or delete |
-| `cmd-shift-f` · `f4` / `shift-f4` | search the project · next / previous match |
-| `cmd-o` | Go to File |
-| `cmd-s` · `cmd-f` · `cmd-shift-v` (in the editor) | save · find · preview |
-| `ctrl-shift-l` | switch layout |
-| `cmd-shift-j` | Voice: talk to the focused agent, a stuck one, or Dispatch |
-| `cmd-shift-h` · `cmd-shift-k` | Harness HQ · Agent Threads |
-
-## 📦 The mods
-
-| Mod | From | What it does here |
-|---|---|---|
-| `company-brand`, `company-agents`, `company-pane`, `company-status`, `company-tabs`, `company-toast`, `company-hotkeys`, `company-switcher` | Pixel HQ | The office, pets, pane headers, status bar, tab bar and dialogs. **Changed:** Cursor, Rovo and Cerebras pets, interns about 50% larger, no updater or changelog, no installers that edit other tools' settings |
-| `company-spaces` | Pixel HQ | The metro line. **Changed:** agent rows with logos, spinner, lights and folding |
-| `company-music` | Pixel HQ | MusicBox. **Changed:** Spotify strip |
-| `company-usage` | **new** | The sidebar usage section |
-| `agent-usage` | Power Tools | The Agent Usage dialog, in Pixel HQ colours |
-| `file-explorer`, `file-editor`, `editor-links`, `git-diff` | Power Tools | Files panel, editor, Cmd-click to open, diff. **Changed:** Files can leave the project folder (↑, double-click, ⌂) |
-| `project-search`, `go-to-file` | Power Tools | Search panel and Go to File |
-| `back-and-forward` | Power Tools | Back / forward history |
-| `spotify-mini` | Power Tools | Spotify player, in Pixel HQ colours |
-| `browser-pane` (optional, `extras/`) | **new** | Cmd-click a web link → terminal-browser in a pane; falls back to your browser. Installed only with `--with-browser-pane` |
-| `automations` | dougcunha/herdr-mods | Automations |
-| `keep-awake` | **new** | Stay Awake: keep the Mac running (lid closed on power) while agents work |
-| `harness-hub`, `agent-threads` | **new** | Harness HQ, and search over every agent's conversations |
-| `pixel-browser` | **new** | terminal-browser in Pixel HQ style: links, POINT, video |
-| `dispatch` | **new** | Who's stuck and why, and tasks by voice or text |
-| `voice` | **new** | Whisper voice for any CLI agent, with the status pill |
+| Key | Does | | Key | Does |
+|---|---|---|---|---|
+| `cmd-shift-j` | Voice | | `cmd-o` | Go to File |
+| `cmd-shift-k` | Agent Threads | | `cmd-shift-f` | Search · `f4` / `shift-f4` next / previous |
+| `cmd-shift-h` | Harness HQ | | `cmd-s` · `cmd-f` · `cmd-shift-v` | Save · find · preview (editor) |
+| `cmd-shift-u` | Agent Usage | | `cmd-z` (in Files) | Undo a move or delete |
+| `ctrl-shift-m` | MusicBox | | `cmd-shift-←` / `→` | Back / forward |
+| `ctrl-cmd-m` | Spotify Mini | | `ctrl-shift-l` | Switch layout |
 
 ## 🔒 What reaches outside Herdr
 
+Nothing is sent anywhere except Spotify Mini's cover art, MusicBox's streams, and Dispatch's **EXPLAIN** when you press it.
+
+<details>
+<summary><b>Everything each mod runs or reads</b></summary>
+<br>
+
 | Mod | Runs or reads |
 |---|---|
-| `company-usage`, `agent-usage` | `node` with Agent Usage's collector. Reads `~/.claude/projects` and `~/.codex/sessions` and keeps totals in `~/.local/state/herdr-usage/`. `agent-usage` may also run `rg` and `docker` |
-| `company-music` | `python3` with `ffplay`/`mpv` and `yt-dlp`; its setup guide offers to install them. `osascript` for Spotify: macOS asks once to let Herdr control Spotify |
+| `company-usage`, `agent-usage` | `node` with Agent Usage's collector. Reads `~/.claude/projects` and `~/.codex/sessions`, keeps totals in `~/.local/state/herdr-usage/`. `agent-usage` may also run `rg` and `docker` |
+| `company-music` | `python3` with `ffplay`/`mpv` and `yt-dlp` (its setup guide offers to install them). `osascript` for Spotify: macOS asks once |
 | `spotify-mini` | `osascript` to control Spotify; downloads cover art from Spotify |
-| `automations` | starts the agents you set up (`claude -p`, `codex exec`, or in a tab) and your scripts; keeps its data in `~/.config/herdr-app/data/` |
+| `automations` | Starts the agents you set up (`claude -p`, `codex exec`, or in a tab) and your scripts; data in `~/.config/herdr-app/data/` |
 | `file-explorer`, `file-editor`, `git-diff`, `company-spaces` | `git`, `sh`, `open` |
 | `project-search`, `go-to-file` | `rg` (ripgrep) in the project folder |
-| `keep-awake` | `/usr/bin/caffeinate`, `pmset -g batt` / `pmset -g assertions`, `ps`, `kill` (only its own caffeinate). Keeps its state in `~/.config/herdr-app/data/keep-awake.json` |
-| `browser-pane` (optional) | `terminal-browser` (if installed) in a new pane, for the link you clicked |
-| `voice` | the microphone (macOS asks once), `swiftc` once to build its recorder, `whisper-server` / `whisper-cli` on 127.0.0.1, `defaults read` for OpenSuperWhisper's model, `pbcopy`/`pbpaste` (your clipboard is put back), `say` if SPEAK BACK is on. Audio stays on this Mac |
-| `dispatch` | `hc read` / `hc keys` on agents' terminals; **EXPLAIN** sends the end of that agent's screen to Claude (`claude -p --model haiku`); **GET WHISPER** runs `brew install whisper-cpp` |
+| `keep-awake` | `/usr/bin/caffeinate`, `pmset -g batt` / `assertions`, `ps`, `kill` (only its own caffeinate). State in `~/.config/herdr-app/data/keep-awake.json` |
+| `agent-threads` | Reads each agent's history read-only; a private index in `data/agent-threads/`. No network |
+| `pixel-browser`, `browser-pane` | `terminal-browser` (if installed) in a pane, for the link you clicked |
+| `voice` | The microphone (macOS asks once), `swiftc` once to build its recorder, `whisper-server` / `whisper-cli` on 127.0.0.1, `defaults read` for OpenSuperWhisper's model, `pbcopy`/`pbpaste` (your clipboard is put back), `say` if SPEAK BACK is on. Audio stays on this Mac |
+| `dispatch` | `hc read` / `hc keys` on agents' terminals; **EXPLAIN** sends the end of that agent's screen to `claude -p --model haiku`; **GET WHISPER** runs `brew install whisper-cpp` |
 
-Nothing is sent anywhere by these mods except Spotify Mini's cover-art downloads, MusicBox's streams, and Dispatch's **EXPLAIN** when you press it.
+</details>
+
+<details>
+<summary><b>All 27 mods, and where they come from</b></summary>
+<br>
+
+| Mod | From | What it does here |
+|---|---|---|
+| `company-brand`, `company-agents`, `company-pane`, `company-status`, `company-tabs`, `company-toast`, `company-hotkeys`, `company-switcher` | Pixel HQ | The office, pets, pane headers, status bar, tabs and dialogs, with new pets, larger interns and no self-updater |
+| `company-spaces` | Pixel HQ | The metro line, with agent rows, logos, spinners, lights and folding |
+| `company-music` | Pixel HQ | MusicBox, with a Spotify strip |
+| `company-usage` | **new** | The sidebar usage meter |
+| `agent-usage` | Power Tools | The Agent Usage dialog, in Pixel HQ colours |
+| `file-explorer`, `file-editor`, `editor-links`, `git-diff` | Power Tools | Files, editor, cmd-click to open, diff; Files can leave the project folder |
+| `project-search`, `go-to-file` | Power Tools | Search and Go to File |
+| `back-and-forward` | Power Tools | Back / forward history |
+| `spotify-mini` | Power Tools | Spotify player, in Pixel HQ colours |
+| `automations` | dougcunha/herdr-mods | Automations |
+| `keep-awake` | **new** | Stay Awake |
+| `harness-hub`, `agent-threads` | **new** | Harness HQ and Agent Threads |
+| `pixel-browser` | **new** | terminal-browser in Pixel HQ style: links, POINT, REC, video |
+| `dispatch`, `voice` | **new** | Dispatch, and Whisper voice for any CLI agent |
+
+Every mod in detail, with its keys and local patches: [`docs/MODS.md`](docs/MODS.md). Colours, type, pixel geometry and how to draw a new pet: [`DESIGN.md`](DESIGN.md).
+
+</details>
 
 ## 🧰 Troubleshooting
 
@@ -324,31 +357,20 @@ Nothing is sent anywhere by these mods except Spotify Mini's cover-art downloads
 |---|---|
 | Usage says "needs node" | Install Node 18+ and make sure `node` is on your PATH |
 | An agent has no logo or light | Only Claude and Codex report status on their own. For Cursor and Rovo, add the hook from `extras/agent-status/` |
-| The Spotify strip says "not open" | Open Spotify. Allow Herdr in System Settings → Privacy & Security → Automation |
-| A mod fails to load | Run `herdr-app check ~/.config/herdr-app/mods/<mod>` and `herdr-app status` |
-| You want the old setup back | Move the folders from `~/.config/herdr-app/backup-pixel-hq-<time>/` back into place |
+| The Spotify strip says "not open" | Open Spotify, then allow Herdr in System Settings → Privacy & Security → Automation |
+| Voice can't hear you | Allow the microphone for Herdr, or click **GET WHISPER** in Dispatch |
+| A mod fails to load | `herdr-app check ~/.config/herdr-app/mods/<mod>` and `herdr-app status` |
+| You want the old setup back | Move the folders from `~/.config/herdr-app/backup-pixel-hq-<time>/` back |
 
-## 🗑️ Uninstall
-
-Switch to another layout (`ctrl-shift-l`). Then delete `layouts/pixel-hq-plus.*`, `themes/pixel-hq-plus.json` and the mod folders listed above from `~/.config/herdr-app/`. If the installer replaced something of yours, move it back from the backup folder.
-
-## 🖼️ Publish it in the Herdr gallery
-
-This repository already has the gallery's shape: `layouts/`, `mods/`, `keys.json`, `RECIPE.md` and `preview.png`. Push it to a public GitHub repository and add the topic **`herdr-layout`**. It appears at herdr.dev/layouts within the hour.
-
-## 🎨 Design and mod reference
-
-- [`DESIGN.md`](DESIGN.md): the logo, every colour token, type, the pixel geometry, all the pets and how to draw new ones. Start here before restyling anything.
-- [`docs/MODS.md`](docs/MODS.md): every mod in detail: where it sits, keys, what it runs, its source and the local patches.
-
-## 🚧 Work in progress
-
-What's still to do (Browser Pane testing, the demo video, fresh screenshots, publishing) is in [`docs/PENDING.md`](docs/PENDING.md).
-
-## 🤝 Contributing upstream
-
-Several changes here could go back to Pixel HQ itself. [`docs/PR-HANDOFF.md`](docs/PR-HANDOFF.md) lists which ones and how to send them.
+**Uninstall:** switch to another layout (`ctrl-shift-l`), then delete `layouts/pixel-hq-plus.*`, `themes/pixel-hq-plus.json` and the mod folders above from `~/.config/herdr-app/`.
 
 ## 🙏 Credits
 
-Built on [Pixel HQ](https://github.com/bnhan2710/pixel-hq) by bnhan2710 (MIT), [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools) by Stefano Ginella (Apache-2.0) and [Automations](https://github.com/dougcunha/herdr-mods/tree/main/automations-app) by Douglas Cunha (MIT). See [NOTICE.md](NOTICE.md). Every mod folder keeps its own licence.
+Built on [Pixel HQ](https://github.com/bnhan2710/pixel-hq) by bnhan2710 (MIT), [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools) by Stefano Ginella (Apache-2.0) and [Automations](https://github.com/dougcunha/herdr-mods/tree/main/automations-app) by Douglas Cunha (MIT). Dispatch is inspired by [herdr-sheepdog](https://github.com/kccarlos/herdr-sheepdog); Agent Threads grew from [herdr-codex-search](https://github.com/vaibhav0806/herdr-codex-search). See [NOTICE.md](NOTICE.md). Every mod folder keeps its own licence.
+
+<div align="center">
+<br>
+<img src="pets/other.svg" width="48" alt="">
+<br>
+<sub>Made with care by <a href="https://github.com/NebulaTris">NebulaTris</a> · your terminal, furnished.</sub>
+</div>

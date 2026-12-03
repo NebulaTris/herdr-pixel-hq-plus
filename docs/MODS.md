@@ -316,7 +316,7 @@ the lid, and the Mac and its agents keep running.
   - `herdr-app do keep-awake.agents` (`.h1`, `.h3`, `.h8`, `.forever`, `.off`, `.toggle`, `.open`);
   - both need the pixel-hq-plus layout showing (the pill takes the request).
 - **Limits:** on battery, closing the lid sleeps the Mac anyway; only `sudo pmset disablesleep 1`
-  changes that, and this mod doesn't do it (see `docs/PENDING.md`). Inside Claude Code's sandbox, an
+  changes that, and this mod doesn't do it. Inside Claude Code's sandbox, an
   agent can read `status` but can't switch it on (it can't write Herdr's files or reach its socket).
 - **Files:** `core.js` (logic, no Herdr imports), `main.js` (view), `awake.sh`, `lid-test.sh` (a real
   lid test with a heartbeat log), `test.mjs` (`node mods/keep-awake/test.mjs`, 29 checks).
@@ -382,9 +382,7 @@ Every notification (Herdr's and `notify()`), as a pixel box with an icon tile. S
 - **How:** `mod.json` declares a URL link rule (`^https?://`). `link.js` finds `terminal-browser`
   (on PATH or `~/.local/bin`), checks `--version`, then calls `pane.split` with
   `argv: [terminal-browser, "open", url]`.
-- **Status:** written and passes `herdr-app check`, but untested live. It isn't installed on the
-  machine it was built on, because a device policy blocks terminal-browser there. See
-  `docs/PENDING.md` §1.
+- **Status:** optional, and off by default: some company devices block terminal-browser. Install it with `./install.sh --with-browser-pane`.
 
 ### herdr-core skill (extras)
 
@@ -441,6 +439,5 @@ prints it.
 | `keys.json`, `programs.json` | shortcuts and program tiles (Rovo, Rovo Dev, Cursor), merged on install |
 | `pets/*.svg` | the pets, rendered from `duck.js` |
 | `docs/design/` | the palette, team and box-anatomy images for DESIGN.md |
-| `docs/screenshots/`, `docs/video-kit/` | README screenshots; video brief and clean assets |
-| `docs/PENDING.md`, `docs/PR-HANDOFF.md` | what's left, and the upstream PR plan |
+| `docs/screenshots/` | README screenshots |
 | `install.sh` | the installer (`--dry-run`, `--with-agents`, `--with-browser-pane`) |
